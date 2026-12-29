@@ -1,0 +1,58 @@
+# Declarative Zero-Trust Tool Policy for Travel Helper Concierge Agent
+# All values are strictly synthetic governance rules.
+
+version: "1.0"
+default_action: "deny"
+
+environments:
+  local:
+    allowed_tools:
+      - lookup_visa_requirements
+      - lookup_flight_and_baggage_info
+      - recommend_local_culture_and_customs
+      - get_destination_local_tips
+      - save_traveler_preferences
+      - get_trip_history_context
+      - sanitize_and_redact_traveler_input
+      - detect_prompt_injection_signals
+      - list_curated_local_excursions
+      - get_excursion_cultural_profile
+      - reserve_local_excursion
+      - approve_itinerary_draft
+      - preload_memory
+    human_confirmation_required:
+      - reserve_local_excursion
+    denied_tools:
+      - delete_user_account
+      - execute_raw_sql
+      - issue_refund_override
+
+  production:
+    allowed_tools:
+      - lookup_visa_requirements
+      - lookup_flight_and_baggage_info
+      - recommend_local_culture_and_customs
+      - get_destination_local_tips
+      - save_traveler_preferences
+      - get_trip_history_context
+      - sanitize_and_redact_traveler_input
+      - detect_prompt_injection_signals
+      - list_curated_local_excursions
+      - get_excursion_cultural_profile
+      - reserve_local_excursion
+      - approve_itinerary_draft
+      - preload_memory
+    human_confirmation_required:
+      - reserve_local_excursion
+    denied_tools:
+      - delete_user_account
+      - execute_raw_sql
+      - issue_refund_override
+
+roles:
+  traveler:
+    can_book_excursions: true
+    max_unconfirmed_spend_usd: 0
+  guest:
+    can_book_excursions: false
+    max_unconfirmed_spend_usd: 0

@@ -1,0 +1,360 @@
+{
+  "metadata": {
+    "dataset_notice": "Strictly synthetic/illustrative travel data for demonstration and assessment. Always verify live visa and airline rules with official authorities before travel.",
+    "supported_traveler_types": [
+      "solo_backpacker",
+      "couple",
+      "family_small_kids",
+      "family_young_adults",
+      "older_couple"
+    ]
+  },
+  "destinations": {
+    "kyoto": {
+      "display_name": "Kyoto, Japan",
+      "country": "Japan",
+      "region": "Kansai",
+      "best_seasons": ["Late March to April (cherry blossom)", "October to November (autumn foliage)"],
+      "visa_rules": {
+        "UK": {
+          "status": "visa_free_short_stay",
+          "max_stay_days": 90,
+          "passport_validity": "Valid for duration of stay",
+          "notes": "Tourist entry is typically visa-free up to 90 days; pre-arrival customs declaration recommended."
+        },
+        "US": {
+          "status": "visa_free_short_stay",
+          "max_stay_days": 90,
+          "passport_validity": "Valid for duration of stay",
+          "notes": "Return/onward ticket may be requested at immigration."
+        },
+        "EU": {
+          "status": "visa_free_short_stay",
+          "max_stay_days": 90,
+          "passport_validity": "Valid for duration of stay",
+          "notes": "Check bilateral rules for specific EU member passports."
+        },
+        "default": {
+          "status": "check_embassy",
+          "max_stay_days": null,
+          "passport_validity": "At least 6 months recommended",
+          "notes": "Confirm eVisa or embassy tourist visa requirements for your passport nationality before booking."
+        }
+      },
+      "flights_and_baggage": {
+        "nearest_airport": "KIX (Kansai International Airport, Osaka)",
+        "transfer_to_city": "Haruka Express train (~75 mins direct to Kyoto Station)",
+        "sample_airlines": {
+          "economy_light": "1x cabin bag (7 kg) + personal item; checked bag extra fee",
+          "economy_standard": "1x cabin bag (7-10 kg) + 1x checked bag (23 kg)",
+          "premium_economy": "1x cabin bag (10 kg) + 2x checked bags (23 kg each)",
+          "tip": "Use luggage forwarding (takkyubin) between airports and hotels—especially helpful for families and older couples navigating station stairs."
+        }
+      },
+      "local_culture": {
+        "greetings_and_etiquette": [
+          "Bow slightly when greeting hosts, shopkeepers, and elders.",
+          "Remove shoes before entering traditional ryokan, homes, and temple tatami rooms (wear clean socks).",
+          "Speak quietly on buses and trains; avoid phone calls inside carriages.",
+          "Hand cash or cards using both hands and place money on the small tray at shop counters."
+        ],
+        "authentic_neighborhoods": [
+          "Nishijin (historic silk-weaving district with quiet machiya townhouses and local bakeries)",
+          "Kamo Riverbank north of Demachiyanagi (where locals picnic, bike, and cross the turtle stepping stones)",
+          "Fushimi sake district (canal-side wooden breweries far calmer than central Higashiyama)",
+          "Sakyo-ku (university neighborhood filled with vinyl listening cafes and family-run ramen shops)"
+        ],
+        "local_food_customs": [
+          "Slurping noodles is polite and shows appreciation.",
+          "Tipping is not customary and can cause confusion.",
+          "Try morning obanzai (seasonal home-style side dishes) at neighborhood shotengai markets."
+        ],
+        "avoid_tourist_traps": "Skip midday crowds on Sannenzaka; visit side streets around Uji or Ohara where tea farmers and potters welcome unhurried conversation."
+      },
+      "local_tips_by_traveler": {
+        "solo_backpacker": [
+          "Stay in a wooden guesthouse in Nishijin with communal tea evenings.",
+          "Use ICOCA card on buses and visit public sento bathhouses in the late afternoon for authentic neighborhood life."
+        ],
+        "couple": [
+          "Book a small family-run ryokan along the northern river for kaiseki dinner.",
+          "Walk the Philosopher's Path at dawn before shops open, then share matcha at a garden teahouse."
+        ],
+        "family_small_kids": [
+          "Rent a stroller-friendly base near Kyoto Station and use takkyubin luggage forwarding.",
+          "Visit the Kyoto Railway Museum and Kamo River stepping stones where kids can safely explore."
+        ],
+        "family_young_adults": [
+          "Split time between Uji tea-tasting workshops and vintage shopping in Teramachi.",
+          "Join an evening street-food walk in Kiyamachi backstreets to sample yakitori and okonomiyaki."
+        ],
+        "older_couple": [
+          "Choose flat-access gardens like Tenryu-ji and use private taxis for hilly eastern temples.",
+          "Schedule a seated afternoon tea ceremony and early-morning moss-garden entry."
+        ]
+      },
+      "excursions": [
+        {
+          "excursion_id": "kyo-tea-uji",
+          "title": "Uji Multi-Generation Tea Farm & Blending Workshop",
+          "duration_hours": 3.5,
+          "price_usd_per_person": 85,
+          "difficulty": "easy",
+          "best_for": ["couple", "older_couple", "family_young_adults"],
+          "cultural_focus": "Learn hand-rolling tencha leaves directly from a third-generation tea farming family.",
+          "local_host": "Nakamura Family Tea Garden (synthetic demo host)"
+        },
+        {
+          "excursion_id": "kyo-nishijin-craft",
+          "title": "Nishijin Weaving Lane & Sake District Walk",
+          "duration_hours": 3.0,
+          "price_usd_per_person": 48,
+          "difficulty": "easy",
+          "best_for": ["solo_backpacker", "couple", "family_young_adults"],
+          "cultural_focus": "Meet local textile artisans and taste seasonal kasu-jiru soup in a canal-side neighborhood.",
+          "local_host": "Kamo Neighborhood Heritage Collective (synthetic demo host)"
+        },
+        {
+          "excursion_id": "kyo-family-bento",
+          "title": "Family Obanzai & Origami Afternoon with Local Hosts",
+          "duration_hours": 2.5,
+          "price_usd_per_person": 60,
+          "difficulty": "easy",
+          "best_for": ["family_small_kids", "family_young_adults", "older_couple"],
+          "cultural_focus": "Cook simple seasonal home dishes together and hear stories of everyday Kyoto school life.",
+          "local_host": "Sato Machiya Kitchen (synthetic demo host)"
+        }
+      ]
+    },
+    "lisbon": {
+      "display_name": "Lisbon, Portugal",
+      "country": "Portugal",
+      "region": "Estremadura",
+      "best_seasons": ["May to June", "September to October"],
+      "visa_rules": {
+        "UK": {
+          "status": "visa_free_schengen_90_180",
+          "max_stay_days": 90,
+          "passport_validity": "At least 3 months beyond departure date; issued within 10 years",
+          "notes": "Schengen 90/180-day rule applies."
+        },
+        "US": {
+          "status": "visa_free_schengen_90_180",
+          "max_stay_days": 90,
+          "passport_validity": "At least 3 months beyond departure date",
+          "notes": "Check future ETIAS travel authorization requirements before departure."
+        },
+        "EU": {
+          "status": "freedom_of_movement",
+          "max_stay_days": null,
+          "passport_validity": "Valid EU passport or national ID card",
+          "notes": "No visa required for EU/EEA/Swiss citizens."
+        },
+        "default": {
+          "status": "check_embassy",
+          "max_stay_days": 90,
+          "passport_validity": "At least 6 months recommended",
+          "notes": "Verify Schengen tourist visa rules for your nationality."
+        }
+      },
+      "flights_and_baggage": {
+        "nearest_airport": "LIS (Humberto Delgado Airport)",
+        "transfer_to_city": "Metro Red Line (~25 mins) or licensed taxi/rideshare (~15-20 mins)",
+        "sample_airlines": {
+          "economy_light": "1x under-seat personal item (40x30x15 cm); overhead cabin bag often paid extra",
+          "economy_standard": "1x cabin bag (8-10 kg) + 1x checked bag (23 kg)",
+          "premium_economy": "1x cabin bag (10 kg) + 2x checked bags (23 kg each)",
+          "tip": "Bring soft-wheeled luggage or a backpack—Lisbon's limestone cobblestones (calçada portuguesa) are steep and slick."
+        }
+      },
+      "local_culture": {
+        "greetings_and_etiquette": [
+          "Greet shopkeepers with 'Bom dia' (morning) or 'Boa tarde' (afternoon) before asking a question.",
+          "Dinner starts late (8:00-9:30 PM); lunch is the heart of the neighborhood day.",
+          "Bread, olives, and cheese placed on the table (couvert) are usually charged only if eaten."
+        ],
+        "authentic_neighborhoods": [
+          "Campo de Ourique (residential grid with covered market and family pastry shops)",
+          "Mouraria (multicultural birthplace of fado music with tiled alleyways)",
+          "Marvila (former warehouse quarter with local coffee roasters, ceramics, and river views)",
+          "Estrela (leafy garden district favored by local grandparents and young families)"
+        ],
+        "local_food_customs": [
+          "Order 'um café' or 'uma bica' for a quick espresso at the standing counter.",
+          "Ask for the 'prato do dia' (dish of the day) at neighborhood tascas for home-style cooking.",
+          "Respect quietness during live fado singing—silence is part of the tradition."
+        ],
+        "avoid_tourist_traps": "Trade the long queue for Tram 28 at midday for an early morning ride on Tram 12 or a local ferry across the Tagus to Cacilhas for sunset views."
+      },
+      "local_tips_by_traveler": {
+        "solo_backpacker": [
+          "Base in Mouraria or Anjos for community dinners and walking access to indie music venues.",
+          "Use the Viva Viagem card for metro, trams, and river ferries."
+        ],
+        "couple": [
+          "Take the Cacilhas ferry at golden hour and dine at a small family tasca off the riverfront.",
+          "Browse hand-painted tile studios in Marvila rather than souvenir stalls downtown."
+        ],
+        "family_small_kids": [
+          "Stay near flat Estrela or Parque das Nações and bring a baby carrier instead of a heavy stroller.",
+          "Spend mornings at Jardim da Estrela playground and the Oceanário de Lisboa."
+        ],
+        "family_young_adults": [
+          "Explore street art in Marvila and surf lessons at Costa da Caparica via local bus.",
+          "Catch an unhurried acoustic fado set in an intimate Alfama or Mouraria tavern."
+        ],
+        "older_couple": [
+          "Choose accommodation in flat Baixa or Campo de Ourique and use tuk-tuks/taxis between viewpoints.",
+          "Enjoy afternoon pastries and people-watching in shaded Jardim da Estrela."
+        ]
+      },
+      "excursions": [
+        {
+          "excursion_id": "lis-fado-mouraria",
+          "title": "Mouraria Community Fado & Tasca Evening",
+          "duration_hours": 3.0,
+          "price_usd_per_person": 72,
+          "difficulty": "moderate",
+          "best_for": ["couple", "family_young_adults", "solo_backpacker"],
+          "cultural_focus": "Listen to neighborhood amateur fado singers and learn the stories behind saudade.",
+          "local_host": "Casa da Mouraria Friends (synthetic demo host)"
+        },
+        {
+          "excursion_id": "lis-azulejo-workshop",
+          "title": "Traditional Azulejo Tile Painting Studio",
+          "duration_hours": 2.5,
+          "price_usd_per_person": 55,
+          "difficulty": "easy",
+          "best_for": ["family_small_kids", "family_young_adults", "couple", "older_couple"],
+          "cultural_focus": "Hand-paint a glazed ceramic tile using 18th-century Portuguese pigment techniques.",
+          "local_host": "Oficina Azul Atelier (synthetic demo host)"
+        },
+        {
+          "excursion_id": "lis-market-cooking",
+          "title": "Campo de Ourique Market & Home Kitchen Lunch",
+          "duration_hours": 4.0,
+          "price_usd_per_person": 90,
+          "difficulty": "easy",
+          "best_for": ["older_couple", "couple", "family_young_adults"],
+          "cultural_focus": "Shop alongside local bakers and fishmongers, then cook petiscos together.",
+          "local_host": "Mesa da Vizinhança (synthetic demo host)"
+        }
+      ]
+    },
+    "oaxaca": {
+      "display_name": "Oaxaca de Juárez, Mexico",
+      "country": "Mexico",
+      "region": "Oaxaca Valley",
+      "best_seasons": ["October to March (dry, pleasant days)", "Late October (Día de los Muertos)"],
+      "visa_rules": {
+        "UK": {
+          "status": "visa_free_short_stay",
+          "max_stay_days": 180,
+          "passport_validity": "Valid for duration of stay",
+          "notes": "Complete tourist entry checks on arrival; keep proof of onward travel."
+        },
+        "US": {
+          "status": "visa_free_short_stay",
+          "max_stay_days": 180,
+          "passport_validity": "Valid for duration of stay",
+          "notes": "Keep any paper or digital FMM entry record accessible."
+        },
+        "EU": {
+          "status": "visa_free_short_stay",
+          "max_stay_days": 180,
+          "passport_validity": "Valid for duration of stay",
+          "notes": "Most EU passports enjoy visa-free tourist entry up to 180 days."
+        },
+        "default": {
+          "status": "check_embassy",
+          "max_stay_days": null,
+          "passport_validity": "At least 6 months recommended",
+          "notes": "Verify Mexican tourist visa rules or valid Schengen/US/UK visa exemptions."
+        }
+      },
+      "flights_and_baggage": {
+        "nearest_airport": "OAX (Xoxocotlán International Airport)",
+        "transfer_to_city": "Shared airport colectivo or authorized taxi (~25 mins to Centro)",
+        "sample_airlines": {
+          "economy_light": "1x personal item; domestic Mexican hops strictly measure cabin bag size",
+          "economy_standard": "1x cabin bag (10 kg) + 1x checked bag (23-25 kg)",
+          "premium_economy": "2x cabin pieces + 2x checked bags (25 kg each)",
+          "tip": "If bringing back clay pottery or woven textiles, pack a collapsible padded tote for your cabin."
+        }
+      },
+      "local_culture": {
+        "greetings_and_etiquette": [
+          "Greet everyone warmly with 'Buenos días' or 'Buenas tardes' when entering shops or markets.",
+          "Always ask before photographing artisans or market vendors.",
+          "Bargaining should stay respectful—artisan textiles and clay take days or weeks of family labor."
+        ],
+        "authentic_neighborhoods": [
+          "Jalatlaco (cobblestone barrio with painted murals, independent coffee roasters, and quiet plazas)",
+          "Xochimilco (one of the oldest barrios, home to tiny family textile workshops and stone aqueducts)",
+          "San Agustín Etla (mountain arts village surrounding a historic paper mill and open studios)",
+          "Tlacolula Sunday Market (indigenous valley market dating back centuries)"
+        ],
+        "local_food_customs": [
+          "Try frothy tejate (corn and cacao drink) served in painted gourds at morning markets.",
+          "Explore the seven moles—each family keeps a distinct heirloom recipe.",
+          "Eat tlayudas cooked over charcoal at neighborhood corner stalls after dusk."
+        ],
+        "avoid_tourist_traps": "Visit cooperatives directly in valley villages like Teotitlán del Valle instead of middleman shops, so payment supports the weavers directly."
+      },
+      "local_tips_by_traveler": {
+        "solo_backpacker": [
+          "Use local colectivo taxis to visit valley markets and share breakfast at Mercado 20 de Noviembre.",
+          "Learn a few Zapotec words of thanks when visiting artisan cooperatives."
+        ],
+        "couple": [
+          "Stay in a courtyard casa in Jalatlaco and reserve an intimate mole tasting with a local cocinera.",
+          "Walk through Xochimilco at dusk as church bells echo."
+        ],
+        "family_small_kids": [
+          "Keep pace light for the 1,555 m altitude and stay hydrated with bottled/filtered water.",
+          "Visit the Ethnobotanical Garden and alebrije painting workshops where kids can paint wooden figures."
+        ],
+        "family_young_adults": [
+          "Take a mountain hike above Sierra Norte cloud forests with community ecotourism guides.",
+          "Join an heirloom cacao and chocolate grinding workshop."
+        ],
+        "older_couple": [
+          "Book a private driver for valley village visits to minimize walking in midday sun.",
+          "Enjoy morning coffee on shaded Zócalo terraces and seated gallery visits in San Agustín Etla."
+        ]
+      },
+      "excursions": [
+        {
+          "excursion_id": "oax-teotitlan-weavers",
+          "title": "Teotitlán Natural Dye & Weaving Cooperative Visit",
+          "duration_hours": 4.5,
+          "price_usd_per_person": 68,
+          "difficulty": "easy",
+          "best_for": ["couple", "older_couple", "solo_backpacker", "family_young_adults"],
+          "cultural_focus": "Learn how cochineal, indigo, and marigold dye hand-spun wool on pedal looms.",
+          "local_host": "Taller Familia Mendoza (synthetic demo host)"
+        },
+        {
+          "excursion_id": "oax-alebrije-family",
+          "title": "Family Alebrije Woodcarving & Painting Afternoon",
+          "duration_hours": 3.0,
+          "price_usd_per_person": 52,
+          "difficulty": "easy",
+          "best_for": ["family_small_kids", "family_young_adults"],
+          "cultural_focus": "Paint your own copal-wood spirit animal alongside village artists.",
+          "local_host": "Artesanos del Valle (synthetic demo host)"
+        },
+        {
+          "excursion_id": "oax-market-mole",
+          "title": "Tlacolula Market & Heirloom Mole Kitchen",
+          "duration_hours": 5.0,
+          "price_usd_per_person": 88,
+          "difficulty": "easy",
+          "best_for": ["couple", "older_couple", "family_young_adults", "solo_backpacker"],
+          "cultural_focus": "Meet Zapotec growers and roast chiles, spices, and cacao on a clay comal.",
+          "local_host": "Cocina Tradicional Esperanza (synthetic demo host)"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Environment & local artifacts
+.env
+.env.local
+.env.*.local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Agent / CLI runtime outputs
+.google-agents-cli/
+artifacts/
+deployment_metadata.json
+eval_results/
+
+# Terraform state & caches
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

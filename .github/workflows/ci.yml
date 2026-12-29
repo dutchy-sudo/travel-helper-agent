@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install minimal validation dependency
+        run: python -m pip install --upgrade pip pyyaml
+
+      - name: Compile-check all Python modules
+        run: python -m compileall -q app tests
+
+      - name: Run unit test suite (offline, zero GCP credentials)
+        run: python -m unittest discover -s tests/unit -v
+
+      - name: Validate YAML, JSON, and Spec contracts
+        run: |
+          python -c "
+          import json, yaml, pathlib
+          yaml.safe_load(pathlib.Path('data/policies.yaml').read_text())
+          yaml.safe_load(pathlib.Path('tests/eval/eval_config.yaml').read_text())
+          json.loads(pathlib.Path('data/destinations.json').read_text())
+          json.loads(pathlib.Path('tests/eval/datasets/basic-dataset.json').read_text())
+          assert pathlib.Path('specs/travel_helper_spec.md').exists()
+          print('All config, dataset, and spec contracts valid.')
+          "
+
+      - name: Validate PreToolUse shell guardrail hook
+        run: |
+          chmod +x .agents/hooks/guard_shell.sh
+          echo '{"command":"python -m unittest"}' | ./.agents/hooks/guard_shell.sh
+          if echo '{"command":"rm -rf /"}' | ./.agents/hooks/guard_shell.sh; then
+            echo "ERROR: guard_shell.sh failed to block destructive command" >&2
+            exit 1
+          fi
+          echo "guard_shell.sh passed."
+
+      - name: Public-repository hygiene scan
+        run: |
+          python -c "
+          import pathlib, re, sys
+          forbidden = [
+              r'@google\.com\b',
+              r'\bgo/[a-z0-9_-]+\b',
+              r'\bYOUR_REAL_PROJECT_ID\b',
+          ]
+          bad = []
+          for p in pathlib.Path('.').rglob('*'):
+              if any(part in {'.git', '.venv', '__pycache__', '.pytest_cache'} for part in p.parts):
+                  continue
+              if not p.is_file() or p.suffix in {'.png', '.jpg', '.ico'}:
+                  continue
+              if p.name == 'ci.yml':
+                  continue
+              text = p.read_text(errors='ignore')
+              for pat in forbidden:
+                  if re.search(pat, text, re.IGNORECASE):
+                      bad.append((str(p), pat))
+          if bad:
+              print('Hygiene violations:', bad, file=sys.stderr)
+              sys.exit(1)
+          print('Hygiene scan clean: 0 violations.')
+          "
